@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP Private Airport Transfer | ApiceOmori</title>
+<meta name="description" content="VIP Private Airport Transfer service for ApiceOmori guests. Toyota Alphard & Hiace. Special 10% off.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0e2a52;
+    --navy-2:#173b73;
+    --gold:#c9a14a;
+    --gold-light:#e6c876;
+    --bg:#fafaf7;
+    --text:#1a1a1a;
+    --muted:#6b6b6b;
+    --line:#e7e3d8;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans JP","Noto Sans SC","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .container{max-width:960px;margin:0 auto;padding:0 20px}
+
+  /* === Language switch === */
+  .lang-bar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(14,42,82,0.97);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(201,161,74,0.3);
+  }
+  .lang-bar .container{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:12px}
+  .brand{color:var(--gold);font-family:"Cormorant Garamond",serif;font-weight:600;font-size:18px;letter-spacing:2px}
+  .lang-list{display:flex;gap:4px;flex-wrap:wrap}
+  .lang-btn{
+    background:transparent;border:1px solid rgba(255,255,255,0.25);
+    color:#fff;padding:6px 12px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:500;
+    transition:all .2s;
+  }
+  .lang-btn:hover{border-color:var(--gold);color:var(--gold)}
+  .lang-btn.active{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+
+  /* === Hero === */
+  .hero{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;
+    text-align:center;
+    padding:60px 20px 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,161,74,0.18) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .hero::before{top:-80px;left:-80px}
+  .hero::after{bottom:-100px;right:-80px}
+  .hero-logo{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600;letter-spacing:8px;color:var(--gold);margin-bottom:4px}
+  .hero-sub{font-size:12px;letter-spacing:6px;color:#cfd9ea;margin-bottom:24px}
+  .hero h1{
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(28px,5vw,44px);
+    font-weight:700;margin:0 0 16px;letter-spacing:1px;
+  }
+  .hero .lead{font-size:16px;color:#dbe4f4;max-width:580px;margin:0 auto 24px}
+  .badge{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 100%);
+    color:var(--navy);
+    padding:10px 24px;border-radius:999px;font-weight:700;font-size:15px;letter-spacing:1px;
+    box-shadow:0 6px 20px rgba(201,161,74,0.35);
+  }
+
+  /* === Sections === */
+  section{padding:50px 0}
+  h2{
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(22px,3.4vw,30px);
+    color:var(--navy);
+    text-align:center;
+    margin:0 0 8px;letter-spacing:1px;
+  }
+  .section-sub{text-align:center;color:var(--muted);margin:0 0 32px;font-size:14px}
+  .divider{width:60px;height:2px;background:var(--gold);margin:12px auto 24px}
+
+  /* === Vehicle cards === */
+  .vehicles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .v-card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:24px;text-align:center;
+    box-shadow:0 4px 14px rgba(14,42,82,0.04);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .v-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(14,42,82,0.08)}
+  .v-name{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--navy);font-weight:700;margin:0 0 4px}
+  .v-tag{display:inline-block;font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:700;margin-bottom:12px}
+  .v-icon{font-size:56px;margin:8px 0 16px;line-height:1}
+  .v-spec{display:flex;justify-content:center;gap:18px;margin:14px 0;color:var(--text);font-size:14px;flex-wrap:wrap}
+  .v-spec span{display:flex;align-items:center;gap:6px}
+
+  /* === Pricing === */
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:12px}
+  .price-card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;
+  }
+  .price-route{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .price-route::before{content:"✈";color:var(--gold)}
+  .price-row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-top:1px dashed var(--line)}
+  .price-row:first-of-type{border-top:none}
+  .price-veh{font-size:14px;color:var(--text)}
+  .price-amt{font-weight:700;font-size:16px;color:var(--navy);white-space:nowrap}
+  .price-old{color:#a8a8a8;text-decoration:line-through;font-size:13px;margin-right:6px;font-weight:400}
+  .price-new{color:#b8860b}
+  .note{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+
+  /* === Included services === */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:8px}
+  .f-card{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 14px;
+    text-align:center;
+  }
+  .f-icon{font-size:32px;display:block;margin-bottom:8px}
+  .f-title{font-weight:700;color:var(--navy);font-size:14px;margin:0 0 4px}
+  .f-desc{font-size:12px;color:var(--muted);margin:0;line-height:1.4}
+
+  /* === How to book === */
+  .booking{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;border-radius:18px;padding:36px 26px;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .booking::before{
+    content:"";position:absolute;top:-50%;left:-20%;width:60%;height:200%;
+    background:radial-gradient(circle,rgba(201,161,74,0.18) 0%,transparent 65%);
+  }
+  .booking h2{color:#fff;position:relative}
+  .booking .divider{background:var(--gold);position:relative}
+  .booking p{position:relative;color:#dbe4f4;max-width:540px;margin:0 auto 18px}
+  .reply-box{
+    background:rgba(255,255,255,0.08);border:1px dashed rgba(201,161,74,0.5);
+    border-radius:12px;padding:18px;display:inline-block;text-align:left;
+    color:#fff;font-size:14px;position:relative;
+  }
+  .reply-box b{color:var(--gold-light)}
+
+  /* === Currency === */
+  .currency{margin-top:12px}
+  .currency summary{
+    cursor:pointer;color:var(--navy);font-weight:600;font-size:14px;
+    padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    list-style:none;
+  }
+  .currency summary::after{content:"▾";float:right;color:var(--gold)}
+  .currency[open] summary::after{content:"▴"}
+  .currency-grid{
+    margin-top:10px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font-size:13px;
+  }
+  .currency-grid h4{margin:0 0 6px;color:var(--navy);font-size:13px}
+  .currency-grid a{display:inline-block;margin-right:6px;color:var(--gold);text-decoration:none;font-weight:600}
+  .currency-grid a:hover{text-decoration:underline}
+
+  /* === Footer === */
+  footer{
+    text-align:center;padding:30px 20px;color:var(--muted);font-size:12px;
+    border-top:1px solid var(--line);background:#fff;
+  }
+
+  /* === Lang content === */
+  [data-lang]{display:none}
+  [data-lang].active{display:block}
+
+  @media(max-width:600px){
+    .hero{padding:44px 16px 52px}
+    .lang-bar .container{padding:8px 14px}
+    .brand{font-size:14px;letter-spacing:1.5px}
+    .lang-btn{padding:5px 10px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ LANG BAR ============ -->
+<div class="lang-bar">
+  <div class="container">
+    <div class="brand">A ・ APICE OMORI</div>
+    <div class="lang-list" role="tablist">
+      <button class="lang-btn" data-lang-btn="en">EN</button>
+      <button class="lang-btn" data-lang-btn="ja">日本語</button>
+      <button class="lang-btn" data-lang-btn="zh">中文</button>
+      <button class="lang-btn" data-lang-btn="ko">한국어</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-logo">APICE</div>
+  <div class="hero-sub">OMORI</div>
+
+  <!-- EN -->
+  <div data-lang="en">
+    <h1>VIP Private Airport Transfer</h1>
+    <p class="lead">Travel between Haneda or Narita Airport and ApiceOmori in luxury and comfort, with a professional private driver.</p>
+    <div class="badge">★ Special 10% OFF — Book within 7 days ★</div>
+  </div>
+  <!-- JA -->
+  <div data-lang="ja">
+    <h1>VIPプライベート空港送迎</h1>
+    <p class="lead">羽田・成田空港 ⇄ ApiceOmoriを、プロのプライベートドライバーとともに快適・贅沢にご移動いただけます。</p>
+    <div class="badge">★ 7日以内のご予約で10%OFF ★</div>
+  </div>
+  <!-- ZH -->
+  <div data-lang="zh">
+    <h1>VIP 私人机场接送服务</h1>
+    <p class="lead">由专业私人司机为您提供羽田 / 成田机场至 ApiceOmori 的奢华舒适接送服务。</p>
+    <div class="badge">★ 7 天内预订享 10% 折扣 ★</div>
+  </div>
+  <!-- KO -->
+  <div data-lang="ko">
+    <h1>VIP 프라이빗 공항 픽업</h1>
+    <p class="lead">전문 프라이빗 드라이버가 하네다·나리타 공항 ⇄ ApiceOmori를 럭셔리하고 편안하게 안내해 드립니다.</p>
+    <div class="badge">★ 7일 이내 예약 시 10% 할인 ★</div>
+  </div>
+</header>
+
+<!-- ============ VEHICLES ============ -->
+<section>
+  <div class="container">
+    <div data-lang="en"><h2>Choose Your Vehicle</h2><div class="divider"></div><p class="section-sub">Two premium Toyota vehicles for couples, families and groups.</p></div>
+    <div data-lang="ja"><h2>車種を選ぶ</h2><div class="divider"></div><p class="section-sub">カップル・ご家族・グループに合わせて2タイプをご用意。</p></div>
+    <div data-lang="zh"><h2>选择车型</h2><div class="divider"></div><p class="section-sub">两款丰田高级车型，适合情侣、家庭与团体出行。</p></div>
+    <div data-lang="ko"><h2>차량 선택</h2><div class="divider"></div><p class="section-sub">커플·가족·단체에 맞춰 두 가지 토요타 프리미엄 차량을 준비했습니다.</p></div>
+
+    <div class="vehicles">
+      <!-- Alphard -->
+      <div class="v-card">
+        <div class="v-tag">LUXURY</div>
+        <div class="v-name">Toyota Alphard</div>
+        <div class="v-icon">🚙</div>
+        <div data-lang="en"><div class="v-spec"><span>👥 4 guests</span><span>🧳 5 luggage</span></div><p style="font-size:13px;color:var(--muted);margin:0">Premium leather interior — perfect for couples & small families.</p></div>
+        <div data-lang="ja"><div class="v-spec"><span>👥 4名様</span><span>🧳 スーツケース5個</span></div><p style="font-size:13px;color:var(--muted);margin:0">高級レザーインテリア。カップル・少人数のご家族に最適。</p></div>
+        <div data-lang="zh"><div class="v-spec"><span>👥 4 人</span><span>🧳 5 件行李</span></div><p style="font-size:13px;color:var(--muted);margin:0">高级真皮内饰，适合情侣或小家庭。</p></div>
+        <div data-lang="ko"><div class="v-spec"><span>👥 4명</span><span>🧳 수하물 5개</span></div><p style="font-size:13px;color:var(--muted);margin:0">고급 가죽 인테리어. 커플·소규모 가족에게 추천.</p></div>
+      </div>
+      <!-- Hiace -->
+      <div class="v-card">
+        <div class="v-tag">GROUP</div>
+        <div class="v-name">Toyota Hiace</div>
+        <div class="v-icon">🚐</div>
+        <div data-lang="en"><div class="v-spec"><span>👥 8 guests</span><span>🧳 13 luggage</span></div><p style="font-size:13px;color:var(--muted);margin:0">Spacious cabin — ideal for groups and families traveling together.</p></div>
+        <div data-lang="ja"><div class="v-spec"><span>👥 8名様</span><span>🧳 スーツケース13個（大小）</span></div><p style="font-size:13px;color:var(--muted);margin:0">広々とした室内。グループやご家族のご旅行に。</p></div>
+        <div data-lang="zh"><div class="v-spec"><span>👥 8 人</span><span>🧳 13 件行李</span></div><p style="font-size:13px;color:var(--muted);margin:0">宽敞车厢，适合团体或大家庭出行。</p></div>
+        <div data-lang="ko"><div class="v-spec"><span>👥 8명</span><span>🧳 수하물 13개</span></div><p style="font-size:13px;color:var(--muted);margin:0">넓은 실내. 단체·대가족 여행에 최적.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section style="background:#f3efe4">
+  <div class="container">
+    <div data-lang="en"><h2>Special Pricing (10% OFF)</h2><div class="divider"></div><p class="section-sub">One-way, per vehicle. All taxes included.</p></div>
+    <div data-lang="ja"><h2>特別料金（10%OFF）</h2><div class="divider"></div><p class="section-sub">片道・1台あたり・税込</p></div>
+    <div data-lang="zh"><h2>特别价格（10% 折扣）</h2><div class="divider"></div><p class="section-sub">单程，每台车，含税。</p></div>
+    <div data-lang="ko"><h2>특별 요금 (10% 할인)</h2><div class="divider"></div><p class="section-sub">편도, 차량 1대당, 세금 포함.</p></div>
+
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-route">
+          <span data-lang="en">Haneda (HND) ⇄ ApiceOmori</span>
+          <span data-lang="ja">羽田空港（HND）⇄ ApiceOmori</span>
+          <span data-lang="zh">羽田机场（HND）⇄ ApiceOmori</span>
+          <span data-lang="ko">하네다 공항(HND) ⇄ ApiceOmori</span>
+        </div>
+        <div class="price-row">
+          <span class="price-veh">Alphard</span>
+          <span class="price-amt"><span class="price-old">¥22,000</span><span class="price-new">¥19,800</span></span>
+        </div>
+        <div class="price-row">
+          <span class="price-veh">Hiace</span>
+          <span class="price-amt"><span class="price-old">¥25,000</span><span class="price-new">¥22,500</span></span>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <div class="price-route">
+          <span data-lang="en">Narita (NRT) ⇄ ApiceOmori</span>
+          <span data-lang="ja">成田空港（NRT）⇄ ApiceOmori</span>
+          <span data-lang="zh">成田机场（NRT）⇄ ApiceOmori</span>
+          <span data-lang="ko">나리타 공항(NRT) ⇄ ApiceOmori</span>
+        </div>
+        <div class="price-row">
+          <span class="price-veh">Alphard</span>
+          <span class="price-amt"><span class="price-old">¥35,000</span><span class="price-new">¥31,500</span></span>
+        </div>
+        <div class="price-row">
+          <span class="price-veh">Hiace</span>
+          <span class="price-amt"><span class="price-old">¥38,000</span><span class="price-new">¥34,200</span></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">
+      <span data-lang="en">* Night / early-morning surcharge (22:00 – 6:00): <b>+10%</b></span>
+      <span data-lang="ja">※ 深夜・早朝割増（22:00〜6:00）：<b>+10%</b></span>
+      <span data-lang="zh">* 夜间 / 清晨附加费（22:00 – 6:00）：<b>+10%</b></span>
+      <span data-lang="ko">* 심야·이른 아침 할증(22:00 – 6:00): <b>+10%</b></span>
+    </p>
+
+    <!-- Currency converter -->
+    <details class="currency">
+      <summary>
+        <span data-lang="en">💱 Check price in USD / EUR / CNY / KRW</span>
+        <span data-lang="ja">💱 USD / EUR / CNY / KRW の換算を確認</span>
+        <span data-lang="zh">💱 查看 USD / EUR / CNY / KRW 换算</span>
+        <span data-lang="ko">💱 USD / EUR / CNY / KRW 환산 보기</span>
+      </summary>
+      <div class="currency-grid">
+        <div>
+          <h4>HND × Alphard ¥19,800</h4>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=19800&From=JPY&To=USD" target="_blank" rel="noopener">USD</a>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=19800&From=JPY&To=EUR" target="_blank" rel="noopener">EUR</a>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=19800&From=JPY&To=CNY" target="_blank" rel="noopener">CNY</a>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=19800&From=JPY&To=KRW" target="_blank" rel="noopener">KRW</a>
+        </div>
+        <div>
+          <h4>HND × Hiace ¥22,500</h4>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=22500&From=JPY&To=USD" target="_blank" rel="noopener">USD</a>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=22500&From=JPY&To=EUR" target="_blank" rel="noopener">EUR</a>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=22500&From=JPY&To=CNY" target="_blank" rel="noopener">CNY</a>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=22500&From=JPY&To=KRW" target="_blank" rel="noopener">KRW</a>
+        </div>
+        <div>
+          <h4>NRT × Alphard ¥31,500</h4>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=31500&From=JPY&To=USD" target="_blank" rel="noopener">USD</a>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=31500&From=JPY&To=EUR" target="_blank" rel="noopener">EUR</a>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=31500&From=JPY&To=CNY" target="_blank" rel="noopener">CNY</a>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=31500&From=JPY&To=KRW" target="_blank" rel="noopener">KRW</a>
+        </div>
+        <div>
+          <h4>NRT × Hiace ¥34,200</h4>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=34200&From=JPY&To=USD" target="_blank" rel="noopener">USD</a>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=34200&From=JPY&To=EUR" target="_blank" rel="noopener">EUR</a>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=34200&From=JPY&To=CNY" target="_blank" rel="noopener">CNY</a>
+          <a href="https://www.xe.com/currencyconverter/convert/?Amount=34200&From=JPY&To=KRW" target="_blank" rel="noopener">KRW</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section>
+  <div class="container">
+    <div data-lang="en"><h2>Included with Every Ride</h2><div class="divider"></div></div>
+    <div data-lang="ja"><h2>すべてのご乗車に含まれます</h2><div class="divider"></div></div>
+    <div data-lang="zh"><h2>每次乘车均包含</h2><div class="divider"></div></div>
+    <div data-lang="ko"><h2>모든 차량 이용 시 포함</h2><div class="divider"></div></div>
+
+    <div class="features">
+      <div class="f-card">
+        <span class="f-icon">🛂</span>
+        <h3 class="f-title" data-lang="en">Meet & Greet at Gate</h3>
+        <h3 class="f-title" data-lang="ja">到着ゲートでお出迎え</h3>
+        <h3 class="f-title" data-lang="zh">出口接机服务</h3>
+        <h3 class="f-title" data-lang="ko">도착 게이트 마중</h3>
+        <p class="f-desc" data-lang="en">Our staff will be waiting with a name sign.</p>
+        <p class="f-desc" data-lang="ja">スタッフがお名前のサインを持ってお待ちします。</p>
+        <p class="f-desc" data-lang="zh">工作人员将持您姓名牌等候。</p>
+        <p class="f-desc" data-lang="ko">스태프가 성함이 적힌 사인을 들고 대기합니다.</p>
+      </div>
+      <div class="f-card">
+        <span class="f-icon">💧</span>
+        <h3 class="f-title" data-lang="en">Water & Oshibori</h3>
+        <h3 class="f-title" data-lang="ja">お水とおしぼり</h3>
+        <h3 class="f-title" data-lang="zh">瓶装水与湿巾</h3>
+        <h3 class="f-title" data-lang="ko">생수와 물수건</h3>
+        <p class="f-desc" data-lang="en">Refreshments provided on board.</p>
+        <p class="f-desc" data-lang="ja">車内でお飲み物・おしぼりをご用意。</p>
+        <p class="f-desc" data-lang="zh">车内提供饮用水与湿巾。</p>
+        <p class="f-desc" data-lang="ko">차내에 음료와 물수건을 준비합니다.</p>
+      </div>
+      <div class="f-card">
+        <span class="f-icon">🧑‍✈️</span>
+        <h3 class="f-title" data-lang="en">Professional Driver</h3>
+        <h3 class="f-title" data-lang="ja">プロのドライバー</h3>
+        <h3 class="f-title" data-lang="zh">专业司机</h3>
+        <h3 class="f-title" data-lang="ko">전문 드라이버</h3>
+        <p class="f-desc" data-lang="en">Experienced, polite, and reliable.</p>
+        <p class="f-desc" data-lang="ja">経験豊富で礼儀正しいプロが運転。</p>
+        <p class="f-desc" data-lang="zh">经验丰富、礼貌可靠。</p>
+        <p class="f-desc" data-lang="ko">경험 풍부하고 친절한 드라이버.</p>
+      </div>
+      <div class="f-card">
+        <span class="f-icon">🧳</span>
+        <h3 class="f-title" data-lang="en">Luggage Assistance</h3>
+        <h3 class="f-title" data-lang="ja">荷物のサポート</h3>
+        <h3 class="f-title" data-lang="zh">行李协助</h3>
+        <h3 class="f-title" data-lang="ko">수하물 보조</h3>
+        <p class="f-desc" data-lang="en">We handle your suitcases for you.</p>
+        <p class="f-desc" data-lang="ja">お荷物の積み下ろしをお手伝い。</p>
+        <p class="f-desc" data-lang="zh">协助上下行李。</p>
+        <p class="f-desc" data-lang="ko">짐 운반을 도와드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TO BOOK ============ -->
+<section>
+  <div class="container">
+    <div class="booking">
+      <div data-lang="en">
+        <h2 style="color:#fff">How to Book</h2>
+        <div class="divider"></div>
+        <p>Simply reply to your Airbnb message with the following details:</p>
+        <div class="reply-box">
+          <b>• Transfer type:</b> Pickup / Drop-off / Both<br>
+          <b>• Date</b><br>
+          <b>• Flight number & arrival time</b><br>
+          <b>• Vehicle:</b> Alphard or Hiace<br>
+          <b>• Number of guests & luggage</b>
+        </div>
+        <p style="margin-top:18px;font-size:13px">Reservation only. We look forward to welcoming you 🙏</p>
+      </div>
+      <div data-lang="ja">
+        <h2 style="color:#fff">ご予約方法</h2>
+        <div class="divider"></div>
+        <p>Airbnbのメッセージにて、以下をお知らせください。</p>
+        <div class="reply-box">
+          <b>・送迎タイプ：</b>お迎え／お見送り／往復<br>
+          <b>・ご利用日</b><br>
+          <b>・フライト番号と到着時刻</b><br>
+          <b>・車種：</b>アルファード／ハイエース<br>
+          <b>・ご利用人数・荷物個数</b>
+        </div>
+        <p style="margin-top:18px;font-size:13px">完全予約制です。お越しを心よりお待ちしております 🙏</p>
+      </div>
+      <div data-lang="zh">
+        <h2 style="color:#fff">预订方式</h2>
+        <div class="divider"></div>
+        <p>请通过 Airbnb 消息回复以下信息：</p>
+        <div class="reply-box">
+          <b>・接送类型：</b>接机 / 送机 / 往返<br>
+          <b>・日期</b><br>
+          <b>・航班号与到达时间</b><br>
+          <b>・车型：</b>埃尔法 / 海狮<br>
+          <b>・人数与行李件数</b>
+        </div>
+        <p style="margin-top:18px;font-size:13px">仅接受预约。诚挚期待您的光临 🙏</p>
+      </div>
+      <div data-lang="ko">
+        <h2 style="color:#fff">예약 방법</h2>
+        <div class="divider"></div>
+        <p>Airbnb 메시지로 아래 내용을 알려 주세요.</p>
+        <div class="reply-box">
+          <b>・픽업 유형:</b> 픽업 / 샌딩 / 왕복<br>
+          <b>・날짜</b><br>
+          <b>・항공편명 및 도착 시각</b><br>
+          <b>・차량:</b> 알파드 / 하이에이스<br>
+          <b>・인원 및 수하물 개수</b>
+        </div>
+        <p style="margin-top:18px;font-size:13px">예약제로 운영합니다. 곧 뵙기를 기대합니다 🙏</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© ApiceOmori — VIP Private Airport Transfer</div>
+</footer>
+
+<script>
+(function(){
+  var supported = ["en","ja","zh","ko"];
+  var saved = null;
+  try { saved = localStorage.getItem("apice_lang"); } catch(e){}
+  var initial = saved;
+  if(!initial){
+    var nav = (navigator.language || "en").toLowerCase();
+    if(nav.indexOf("ja")===0) initial="ja";
+    else if(nav.indexOf("zh")===0) initial="zh";
+    else if(nav.indexOf("ko")===0) initial="ko";
+    else initial="en";
+  }
+  if(supported.indexOf(initial)<0) initial="en";
+
+  function setLang(lang){
+    document.querySelectorAll("[data-lang]").forEach(function(el){
+      el.classList.toggle("active", el.getAttribute("data-lang")===lang);
+    });
+    document.querySelectorAll("[data-lang-btn]").forEach(function(btn){
+      btn.classList.toggle("active", btn.getAttribute("data-lang-btn")===lang);
+    });
+    document.documentElement.setAttribute("lang", lang);
+    try { localStorage.setItem("apice_lang", lang); } catch(e){}
+  }
+
+  document.querySelectorAll("[data-lang-btn]").forEach(function(btn){
+    btn.addEventListener("click", function(){ setLang(btn.getAttribute("data-lang-btn")); });
+  });
+
+  setLang(initial);
+})();
+</script>
+</body>
+</html>
